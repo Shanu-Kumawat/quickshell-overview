@@ -48,6 +48,7 @@
     "enable": true,
     "hideEmptyRows": true,
     "closeOnFocusLoss": true,
+    "cycleEmptyWorkspaces": -1,
     "useWorkspaceMap": false,
     "workspaceMap": [
       0,

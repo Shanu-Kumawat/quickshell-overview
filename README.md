@@ -300,6 +300,7 @@ Edit `~/.config/quickshell/overview/config.json`:
     "enable": true,
     "hideEmptyRows": true,
     "closeOnFocusLoss": true,
+    "cycleEmptyWorkspaces": -1,
     "useWorkspaceMap": false,
     "workspaceMap": [0, 10],
     "orderRightLeft": false,
@@ -340,6 +341,7 @@ Edit `~/.config/quickshell/overview/config.json`:
 - **More workspaces?** Change `rows` and `columns` (e.g., 3 rows × 4 columns = 12 workspaces)
 - **Reverse order?** Set `orderRightLeft` and/or `orderBottomUp` to `true`
 - **Prefer the overview to stay open after outside clicks/focus changes?** Set `closeOnFocusLoss` to `false`
+- **Super+Tab cycles through too many empty workspaces?** Set `cycleEmptyWorkspaces` to `N` to cycle only up to the last workspace in use plus `N` empty ones after it (`-1`, the default, cycles every workspace)
 - **Per-monitor workspace groups?** Enable `useWorkspaceMap` and set `workspaceMap` (e.g. `[0,10]`)
 - **Show special workspaces below grid?** Keep `showSpecialWorkspaces: true` and optionally prefill `specialWorkspaces`
 - **Lower memory use?** Set `previewMode` to `event` and `includeInactiveMonitorPreviews` to `false`
@@ -625,6 +627,7 @@ Low-memory preset:
     "enable": true,
     "hideEmptyRows": true,
     "closeOnFocusLoss": true,
+    "cycleEmptyWorkspaces": -1,
     "useWorkspaceMap": false,
     "workspaceMap": [0, 10],
     "orderRightLeft": false,

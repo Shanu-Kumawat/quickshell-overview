@@ -235,9 +235,11 @@ Scope {
                     const isTab = event.key === Qt.Key_Tab;
                     const isBacktab = event.key === Qt.Key_Backtab || (isTab && (event.modifiers & Qt.ShiftModifier));
                     if (isBacktab) {
-                        targetId = minWorkspaceId + (clampedIndex - 1 + workspacesPerGroup) % workspacesPerGroup;
+                        targetId = overviewScope.trimmedCycleTarget(minWorkspaceId, maxWorkspaceId, currentId, -1)
+                            ?? minWorkspaceId + (clampedIndex - 1 + workspacesPerGroup) % workspacesPerGroup;
                     } else if (isTab) {
-                        targetId = minWorkspaceId + (clampedIndex + 1) % workspacesPerGroup;
+                        targetId = overviewScope.trimmedCycleTarget(minWorkspaceId, maxWorkspaceId, currentId, 1)
+                            ?? minWorkspaceId + (clampedIndex + 1) % workspacesPerGroup;
                     }
 
                     // Arrow keys and vim-style hjkl.
@@ -348,12 +350,39 @@ Scope {
         const group = Math.floor((baseId - workspaceOffset - 1) / workspacesPerGroup);
         const minWorkspaceId = group * workspacesPerGroup + 1 + workspaceOffset;
         const maxWorkspaceId = minWorkspaceId + workspacesPerGroup - 1;
+        const trimmed = trimmedCycleTarget(minWorkspaceId, maxWorkspaceId, baseId, direction);
+        if (trimmed !== null) {
+            GlobalStates.overviewSelectedWorkspaceId = trimmed;
+            return;
+        }
         let next = baseId + direction;
         if (next > maxWorkspaceId)
             next = minWorkspaceId;
         else if (next < minWorkspaceId)
             next = maxWorkspaceId;
         GlobalStates.overviewSelectedWorkspaceId = next;
+    }
+
+    // overview.cycleEmptyWorkspaces >= 0: Tab cycling stops after that many
+    // empty workspaces past the last one in use. The current selection always
+    // stays in the list so cycling continues from it. null when it's -1.
+    function trimmedCycleTarget(minWorkspaceId, maxWorkspaceId, baseId, direction) {
+        let emptiesLeft = Config.options.overview.cycleEmptyWorkspaces;
+        if (emptiesLeft < 0)
+            return null;
+        const activeId = Hyprland.focusedMonitor?.activeWorkspace?.id ?? -1;
+        let lastUsed = minWorkspaceId - 1;
+        for (let id = minWorkspaceId; id <= maxWorkspaceId; ++id) {
+            if (id === activeId || (HyprlandData.workspaceById[id]?.windows ?? 0) > 0)
+                lastUsed = id;
+        }
+        const candidates = [];
+        for (let id = minWorkspaceId; id <= maxWorkspaceId; ++id) {
+            if (id <= lastUsed || emptiesLeft-- > 0 || id === baseId)
+                candidates.push(id);
+        }
+        const index = candidates.indexOf(baseId);
+        return candidates[(index + direction + candidates.length) % candidates.length];
     }
 
     IpcHandler {
