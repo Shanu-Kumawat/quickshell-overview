@@ -157,14 +157,18 @@ Scope {
                     // Alt-Tab style: jumping to the selection happens on Super release
                     if (event.key === Qt.Key_Meta || event.key === Qt.Key_Super_L || event.key === Qt.Key_Super_R) {
                         keyHandler.superHeld = false;
-                        keyHandler.commitKeyboardSelection();
+                        // Opened by toggle or open, a selection was already followed
+                        if (GlobalStates.overviewSuperHeld)
+                            keyHandler.commitKeyboardSelection();
                         event.accepted = true;
                     }
                 }
 
                 Keys.onPressed: event => {
                     if (event.key === Qt.Key_Meta || event.key === Qt.Key_Super_L || event.key === Qt.Key_Super_R) {
-                        keyHandler.superHeld = true;
+                        keyHandler.superHeld = GlobalStates.overviewSuperHeld;
+                        if (!keyHandler.superHeld)
+                            GlobalStates.overviewSelectedWorkspaceId = -1;
                         event.accepted = true;
                         return;
                     }
