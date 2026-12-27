@@ -322,7 +322,7 @@ Item {
                                                 overview.captureFloatingForMove(specialWindow.windowData, -1, targetSpecialWorkspace)
                                                 // Idk
                                                 if (Hyprland.usingLua) {
-                                                    Hyprland.dispatch(`hl.dsp.window.move({workspace = '${targetSpecialWorkspace}', follow = false, window = 'address:${specialWindow.windowData?.address}'})`);
+                                                    Hyprland.dispatch(`hl.dsp.window.move({workspace = ${JSON.stringify(targetSpecialWorkspace)}, follow = false, window = 'address:${specialWindow.windowData?.address}'})`);
                                                 } else {
                                                     Hyprland.dispatch(`movetoworkspacesilent ${targetSpecialWorkspace}, address:${specialWindow.windowData?.address}`)
                                                 }
