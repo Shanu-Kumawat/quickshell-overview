@@ -222,8 +222,9 @@ Item {
                     return;
                 }
             }
-            // Stale data or float not accepted yet: try again
-            Hyprland.dispatch(`hl.dsp.window.float({ action = 'set', window = 'address:${restore.address}' })`);
+            // Stale data or float not accepted yet: try again. Not 'set':
+            // Hyprland takes any action it does not know as a toggle
+            Hyprland.dispatch(`hl.dsp.window.float({ action = 'on', window = 'address:${restore.address}' })`);
             attempts += 1;
         }
     }
