@@ -284,7 +284,7 @@ Singleton {
 
                 if (root.pendingWorkspacesUpdate) {
                     root.pendingWorkspacesUpdate = false;
-                    root.getWorkspaces.running = true;
+                    getWorkspaces.running = true;
                 }
             }
         }
@@ -304,7 +304,7 @@ Singleton {
 
                 if (root.pendingActiveWorkspaceUpdate) {
                     root.pendingActiveWorkspaceUpdate = false;
-                    root.getActiveWorkspace.running = true;
+                    getActiveWorkspace.running = true;
                 }
             }
         }
