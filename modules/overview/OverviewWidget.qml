@@ -222,8 +222,9 @@ Item {
                     return;
                 }
             }
-            // Stale data or float not accepted yet: try again
-            Hyprland.dispatch(`hl.dsp.window.float({ action = 'set', window = 'address:${restore.address}' })`);
+            // Stale data or float not accepted yet: try again. Not 'set':
+            // Hyprland takes any action it does not know as a toggle
+            Hyprland.dispatch(`hl.dsp.window.float({ action = 'on', window = 'address:${restore.address}' })`);
             attempts += 1;
         }
     }
@@ -688,7 +689,7 @@ Item {
                 emptyWallpaperPath: root.emptyWorkspaceWallpaperPath
                 onTileClicked: workspace => {
                     if (Hyprland.usingLua) {
-                        Hyprland.dispatch(`hl.dsp.focus({workspace = '${workspace}'})`);
+                        Hyprland.dispatch(`hl.dsp.focus({workspace = ${JSON.stringify(workspace)}})`);
                     } else {
                         Hyprland.dispatch(`workspace ${workspace}`);
                     }
@@ -707,7 +708,7 @@ Item {
                 onTileClicked: workspace => {
                     const name = workspace.slice("special:".length);
                     if (Hyprland.usingLua) {
-                        Hyprland.dispatch(`hl.dsp.workspace.toggle_special('${name}')`);
+                        Hyprland.dispatch(`hl.dsp.workspace.toggle_special(${JSON.stringify(name)})`);
                     } else {
                         Hyprland.dispatch(`togglespecialworkspace ${name}`);
                     }
@@ -849,7 +850,7 @@ Item {
                                 root.captureFloatingForMove(window.windowData, -1, targetSpecialWorkspace)
                                 // Idk
                                 if (Hyprland.usingLua) {
-                                    Hyprland.dispatch(`hl.dsp.window.move({workspace = '${targetSpecialWorkspace}', follow = false, window = 'address:${window.windowData?.address}'})`);
+                                    Hyprland.dispatch(`hl.dsp.window.move({workspace = ${JSON.stringify(targetSpecialWorkspace)}, follow = false, window = 'address:${window.windowData?.address}'})`);
                                 } else {
                                     Hyprland.dispatch(`movetoworkspacesilent ${targetSpecialWorkspace}, address:${window.windowData?.address}`)
                                 }
